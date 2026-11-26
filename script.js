@@ -229,6 +229,110 @@ function closeCertModal() {
     document.body.style.overflow = 'auto';
 }
 
+// Project Detail Modal
+const projectData = {
+    gradelytics: {
+        title: 'Gradelytics',
+        image: 'assets/gradelytics.JPG',
+        accent: 'ai-cyan',
+        tech: ['HTML', 'CSS', 'JavaScript', 'Chart.js', 'Supabase', 'Google Gemini', 'NVIDIA API', 'Vercel Serverless Functions'],
+        links: [
+            { label: 'Live App', url: 'https://gradelytics.space', icon: 'external-link' }
+        ],
+        description: `Gradelytics is an AI-powered web app I built to help students track their grades and understand their academic progress. Students can upload a results screenshot to import their marks, explore performance charts, predict their next semester average, and get personalised study advice from an AI chat assistant.
+
+Tech stack — HTML, CSS, JavaScript, Chart.js, Supabase (PostgreSQL and Auth), Google Gemini, NVIDIA API, and Vercel Serverless Functions. The app is live at gradelytics.space.`
+    },
+    fulcrum: {
+        title: 'Fulcrum Safety Wear',
+        image: 'assets/fulcrum.JPG',
+        accent: 'ai-violet',
+        tech: ['Next.js', 'Supabase', 'Paynow'],
+        links: [
+            { label: 'Live Store', url: 'https://fulcrumindustrial.co.zw', icon: 'external-link' }
+        ],
+        description: `Fulcrum Safety Wear is an e-commerce storefront I built for a safety wear supplier. Customers can browse products, create an account, sync their cart across devices, and pay via EcoCash, Zimswitch, or Innbucks through Paynow.
+
+Tech stack — Next.js, Supabase, and Paynow. The store is live at fulcrumindustrial.co.zw.`
+    },
+    city: {
+        title: 'City of Mutare Digital ID',
+        image: 'assets/city.png',
+        accent: 'ai-indigo',
+        tech: ['Python', 'Flask', 'SQLite', 'JavaScript', 'Jinja2', 'Bootstrap', 'Chart.js', 'face_recognition (dlib)', 'Llama 3.3 70B via Groq with OpenRouter fallback'],
+        links: [],
+        description: `City of Mutare Digital ID is a facial recognition access control and visitor management system I built for the City of Mutare Municipal Council. Staff can verify employee identities in real time, log visits, and track devices across seven municipal centres. An AI assistant lets authorised staff query attendance and visit records in plain language.
+
+Tech stack — Python, Flask, SQLite, JavaScript, Jinja2, Bootstrap, Chart.js, face_recognition (dlib), and Llama 3.3 70B via Groq with OpenRouter fallback. This system runs locally.`
+    }
+};
+
+function openProjectModal(projectKey) {
+    const project = projectData[projectKey];
+    if (!project) return;
+
+    const modal = document.getElementById('project-modal');
+    const content = document.getElementById('project-modal-content');
+
+    const techBadges = project.tech.map(t =>
+        `<span class="px-3 py-1.5 glassmorphism rounded-lg text-[11px] font-bold uppercase tracking-tight text-slate-400">${t}</span>`
+    ).join('');
+
+    const links = project.links.map(l =>
+        `<a href="${l.url}" target="_blank" class="flex items-center space-x-2 px-4 py-2.5 glassmorphism rounded-xl text-sm font-bold text-slate-300 hover:text-${project.accent} hover:border-${project.accent}/30 transition-all">
+            <i data-lucide="${l.icon}" class="w-4 h-4"></i>
+            <span>${l.label}</span>
+        </a>`
+    ).join('');
+
+    const linksSection = links
+        ? `<div class="flex flex-wrap gap-3 pt-4 border-t border-white/5">
+                ${links}
+            </div>`
+        : '';
+
+    const paragraphs = project.description.split('\n\n').map(p =>
+        `<p class="text-slate-300 text-sm leading-relaxed">${p.trim()}</p>`
+    ).join('');
+
+    content.innerHTML = `
+        <div class="relative rounded-xl overflow-hidden aspect-video bg-slate-950/40">
+            <img src="${project.image}" alt="${project.title}" class="w-full h-full object-contain p-4">
+        </div>
+        <div class="space-y-6">
+            <div class="space-y-3">
+                <h3 class="text-2xl md:text-3xl font-bold text-white font-heading">${project.title}</h3>
+                <div class="flex flex-wrap gap-2">${techBadges}</div>
+            </div>
+            <div class="space-y-4">
+                ${paragraphs}
+            </div>
+            ${linksSection}
+        </div>
+    `;
+
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+
+    lucide.createIcons();
+}
+
+function closeProjectModal() {
+    const modal = document.getElementById('project-modal');
+    modal.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+}
+
 document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeCertModal();
+    if (e.key === 'Escape') {
+        closeCertModal();
+        closeProjectModal();
+    }
+});
+
+document.querySelectorAll('.project-detail-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        var key = this.getAttribute('data-project');
+        openProjectModal(key);
+    });
 });
