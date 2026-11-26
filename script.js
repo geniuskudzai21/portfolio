@@ -1,9 +1,10 @@
 
 // Initialize Lucide Icons
-lucide.createIcons();
+if (typeof lucide !== 'undefined') lucide.createIcons();
 
 // Set current year
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // Contact Form Submission
 const contactForm = document.getElementById('contact-form');
@@ -88,15 +89,17 @@ const container = document.getElementById('neural-container');
 const dots = [];
 const dotCount = window.innerWidth < 768 ? 20 : 50;
 
-for (let i = 0; i < dotCount; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'neural-dot opacity-20';
-    const x = Math.random() * 100;
-    const y = Math.random() * 100;
-    dot.style.left = `${x}%`;
-    dot.style.top = `${y}%`;
-    container.appendChild(dot);
-    dots.push({ el: dot, x, y, vx: (Math.random() - 0.5) * 0.05, vy: (Math.random() - 0.5) * 0.05 });
+if (container) {
+    for (let i = 0; i < dotCount; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'neural-dot opacity-20';
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        dot.style.left = `${x}%`;
+        dot.style.top = `${y}%`;
+        container.appendChild(dot);
+        dots.push({ el: dot, x, y, vx: (Math.random() - 0.5) * 0.05, vy: (Math.random() - 0.5) * 0.05 });
+    }
 }
 
 function animateDots() {
@@ -212,7 +215,7 @@ techStack.forEach((tech, index) => {
     }
     move();
 });
-lucide.createIcons(); // Re-init for injected icons
+if (typeof lucide !== 'undefined') lucide.createIcons(); // Re-init for injected icons
 
 // Certificate Modal Functions
 function openCertModal(imgSrc) {
@@ -293,7 +296,7 @@ Tech stack — HTML, Tailwind CSS, and JavaScript. The site is live at clearopti
         title: 'Intelligent Chat Analyzer',
         image: 'assets/analyzer.JPG',
         accent: 'ai-indigo',
-        tech: ['HTML', 'Tailwind CSS', 'JavaScript', 'Express', 'MongoDB'],
+        tech: ['HTML', 'Tailwind CSS', 'JavaScript', 'Express', 'MongoDB', 'Vercel', 'Render'],
         links: [
             { label: 'Live App', url: 'https://chatanalysis-zzdj.onrender.com', icon: 'external-link' }
         ],
@@ -301,9 +304,64 @@ Tech stack — HTML, Tailwind CSS, and JavaScript. The site is live at clearopti
 
 Beyond raw message counts, it surfaces participation patterns, sentiment, and standout contributors, giving a richer picture of group dynamics and communication habits.
 
-Tech stack — HTML, Tailwind CSS, JavaScript, Express, and MongoDB. Built in 2025 and deployed at chatanalysis-zzdj.onrender.com.`
+Tech stack — HTML, Tailwind CSS, JavaScript, Express, and MongoDB. Built in 2025, hosted on Vercel & Render, and live at chatanalysis-zzdj.onrender.com.`
     }
 };
+
+function renderProjects() {
+    const grid = document.getElementById('projects-grid');
+    if (!grid) return;
+
+    grid.innerHTML = Object.entries(projectData).map(([key, project], index) => {
+        const badgeClass = 'px-1.5 py-0.5 glassmorphism rounded text-[8px] font-bold uppercase tracking-tight text-slate-400';
+        const badges = project.tech.map(t => `<span class="${badgeClass}">${t}</span>`).join('');
+        const paragraphs = project.description.split('\n\n').map(p =>
+            `<p class="text-[11px] leading-snug text-slate-300">${p.trim()}</p>`
+        ).join('');
+        const footerLink = project.links.length
+            ? `<a href="${project.links[0].url}" target="_blank" class="ml-auto flex items-center space-x-1 text-[10px] font-bold text-slate-300 hover:text-${project.accent} transition-colors">
+                    <span>${project.links[0].label}</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+               </a>`
+            : `<span class="ml-auto flex items-center space-x-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+                    <span>Runs locally</span>
+               </span>`;
+
+        return `
+            <div class="project-flip h-80" data-project="${key}">
+                <div class="project-flip-inner">
+                    <div class="project-face glassmorphism border-white/5">
+                        <div class="aspect-[2.5/1] bg-slate-950/40 overflow-hidden relative">
+                            <img src="${project.image}" alt="${project.title}" class="w-full h-full object-contain p-2">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+                        </div>
+                        <div class="p-4 pb-14 space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="text-base font-bold text-white leading-tight">${project.title}</h4>
+                                <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">${String(index + 1).padStart(2, '0')}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1">${badges}</div>
+                        </div>
+                    </div>
+                    <div class="project-face project-back glassmorphism border-${project.accent}/30 p-4 pb-14 space-y-2 overflow-y-auto">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-sm font-bold text-white leading-tight">${project.title}</h4>
+                            <span class="h-1.5 w-1.5 rounded-full bg-${project.accent} shadow-[0_0_10px_#74ee22] flex-shrink-0"></span>
+                        </div>
+                        <div class="space-y-2">${paragraphs}</div>
+                    </div>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 z-20 flex items-center px-4 py-2.5 border-t border-white/10 bg-slate-950/70 backdrop-blur-xl rounded-b-3xl">
+                    ${footerLink}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+renderProjects();
+if (typeof lucide !== 'undefined') lucide.createIcons();
 
 function openProjectModal(projectKey) {
     const project = projectData[projectKey];
@@ -352,7 +410,7 @@ function openProjectModal(projectKey) {
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
 
-    lucide.createIcons();
+    if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
 function closeProjectModal() {
@@ -368,9 +426,9 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
-document.querySelectorAll('.project-detail-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-        var key = this.getAttribute('data-project');
-        openProjectModal(key);
-    });
+document.addEventListener('click', function(e) {
+    const flipCard = e.target.closest('.project-flip');
+    if (flipCard && !e.target.closest('a') && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        flipCard.classList.toggle('is-flipped');
+    }
 });
