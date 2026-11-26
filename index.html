@@ -166,6 +166,109 @@
             box-shadow: 0 0 10px rgba(34, 211, 238, 0.2);
         }
 
+        .nav-shell {
+            background: rgba(2, 6, 23, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 18px 50px rgba(2, 6, 23, 0.65);
+            backdrop-filter: blur(20px);
+        }
+
+        .nav-shell.scrolled {
+            background: rgba(2, 6, 23, 0.98);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+        }
+
+        .hamburger {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger:hover,
+        .hamburger.is-open {
+            border-color: rgba(34, 211, 238, 0.45);
+            background: rgba(34, 211, 238, 0.1);
+            color: #22d3ee;
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            border-radius: 999px;
+            background: currentColor;
+            transition: transform 0.3s ease, opacity 0.2s ease, width 0.3s ease;
+        }
+
+        .hamburger span:nth-child(2) {
+            width: 12px;
+            margin-left: 6px;
+        }
+
+        .hamburger.is-open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.is-open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.is-open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-menu-panel {
+            background: rgba(2, 6, 23, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(24px);
+            animation: menuDrop 0.28s ease forwards;
+        }
+
+        @keyframes menuDrop {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-menu-link {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.75rem 0.9rem;
+            border-radius: 0.85rem;
+            border: 1px solid transparent;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+        }
+
+        .mobile-menu-link:hover,
+        .mobile-menu-link.active {
+            color: #22d3ee;
+            background: rgba(34, 211, 238, 0.08);
+            border-color: rgba(34, 211, 238, 0.25);
+        }
+
         /* Add padding to bottom for mobile nav */
         main {
             padding-bottom: 0;
@@ -228,15 +331,17 @@
         }
 
         .project-flip {
-            perspective: 1200px;
+            perspective: 1400px;
             cursor: pointer;
+            filter: drop-shadow(0 22px 35px rgba(2, 6, 23, 0.55));
+            transition: transform 0.4s ease, filter 0.4s ease;
         }
 
         .project-flip-inner {
             position: relative;
             width: 100%;
             height: 100%;
-            transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
             transform-style: preserve-3d;
         }
 
@@ -245,23 +350,59 @@
             inset: 0;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            border-radius: 1.5rem;
+            border-radius: 1.4rem;
             overflow: hidden;
+            background: linear-gradient(155deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.99));
+            border: 1px solid rgba(255, 255, 255, 0.08);
             transition: box-shadow 0.4s ease, border-color 0.4s ease;
         }
 
         .project-back {
             transform: rotateY(180deg);
-            background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.98));
+        }
+
+        .project-back::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 15% 0%, rgba(116, 238, 34, 0.09), transparent 55%);
+            pointer-events: none;
+        }
+
+        .project-back::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .project-back::-webkit-scrollbar-thumb {
+            background: rgba(116, 238, 34, 0.35);
+            border-radius: 999px;
+        }
+
+        .project-shine {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.07) 50%, transparent 62%);
+            transform: translateX(-110%);
+            transition: transform 0.85s ease;
+            pointer-events: none;
         }
 
         @media (hover: hover) and (pointer: fine) {
+            .project-flip:hover {
+                transform: translateY(-6px);
+                filter: drop-shadow(0 30px 45px rgba(2, 6, 23, 0.8));
+            }
+
             .project-flip:hover .project-flip-inner {
                 transform: rotateY(180deg);
             }
 
             .project-flip:hover .project-face {
-                box-shadow: 0 0 45px rgba(116, 238, 34, 0.12);
+                box-shadow: 0 0 55px rgba(116, 238, 34, 0.14);
+            }
+
+            .project-flip:hover .project-shine {
+                transform: translateX(110%);
             }
         }
 
@@ -285,8 +426,8 @@
 
     <!-- Navigation -->
     <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="navbar">
-        <div
-            class="max-w-7xl mx-2 md:mx-auto px-4 md:px-6 py-4 flex justify-between items-center glassmorphism mt-2 md:mt-4 rounded-2xl">
+        <div id="nav-shell"
+            class="max-w-7xl mx-2 md:mx-auto px-3 md:px-6 py-2.5 md:py-3 flex justify-between items-center nav-shell mt-2 md:mt-4 rounded-2xl">
             <h1 class="text-lg md:text-2xl font-heading font-black tracking-tighter text-white uppercase italic">
                 Genius<span class="text-ai-cyan tracking-normal"> Chakanya</span>
             </h1>
@@ -296,11 +437,44 @@
                 <a href="#projects" class="hover:text-ai-cyan transition-colors">Projects</a>
                 <a href="#experience" class="hover:text-ai-cyan transition-colors">Experience</a>
                 <a href="#contact"
-                    class="px-5 py-2 glassmorphism rounded-full hover:bg-ai-cyan/10 transition-all border-ai-cyan/20">Contact</a>
+                    class="px-5 py-2 rounded-full border border-ai-cyan/30 bg-ai-cyan/10 text-ai-cyan hover:bg-ai-cyan/20 transition-all">Contact</a>
             </div>
-            <button class="md:hidden text-white" id="mobile-menu-btn">
-                <i data-lucide="menu"></i>
-            </button></form>
+
+            <button type="button" class="hamburger md:hidden" id="mobile-menu-btn" aria-label="Toggle navigation"
+                aria-expanded="false" aria-controls="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden mx-2 mt-2 rounded-2xl p-4 mobile-menu-panel">
+            <div class="grid grid-cols-1 gap-1">
+                <a href="#about" class="mobile-menu-link" data-section="about">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                    <span>About</span>
+                </a>
+                <a href="#skills" class="mobile-menu-link" data-section="skills">
+                    <i data-lucide="code-2" class="w-4 h-4"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="#projects" class="mobile-menu-link" data-section="projects">
+                    <i data-lucide="folder" class="w-4 h-4"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="#experience" class="mobile-menu-link" data-section="experience">
+                    <i data-lucide="briefcase" class="w-4 h-4"></i>
+                    <span>Experience</span>
+                </a>
+                <a href="#certificates" class="mobile-menu-link" data-section="certificates">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                    <span>Certificates</span>
+                </a>
+                <a href="#contact" class="mobile-menu-link" data-section="contact">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
         </div>
     </nav>
 
@@ -637,19 +811,40 @@
 
         <!-- Projects Section -->
         <section id="projects" class="px-4 md:px-16 py-16 md:py-24 mb-8 relative overflow-hidden">
-            <div class="max-w-7xl mx-auto space-y-16">
-                <div class="flex flex-col md:flex-row justify-between items-end gap-8">
+            <div
+                class="absolute top-8 right-[-7rem] w-80 h-80 bg-ai-cyan/10 blur-[120px] rounded-full pointer-events-none">
+            </div>
+            <div
+                class="absolute bottom-0 left-[-7rem] w-80 h-80 bg-ai-violet/10 blur-[120px] rounded-full pointer-events-none">
+            </div>
+            <div class="max-w-7xl mx-auto space-y-12 relative">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
                     <div class="max-w-2xl space-y-4">
-                        <h2 class="text-sm font-bold tracking-[0.3em] text-ai-cyan uppercase">Featured Works</h2>
+                        <div class="flex items-center gap-3">
+                            <span class="h-px w-10 bg-ai-cyan"></span>
+                            <h2 class="text-sm font-bold tracking-[0.3em] text-ai-cyan uppercase">Selected Work</h2>
+                        </div>
+                        <h3 class="text-3xl md:text-5xl font-heading font-bold text-white">
+                            Things I've built<span class="text-ai-cyan">.</span>
+                        </h3>
+                        <p class="text-sm md:text-base text-slate-400 leading-relaxed">
+                            Production apps, local systems, and experiments — each one built to solve a real problem
+                            end to end.
+                        </p>
                     </div>
-                    <a href="https://github.com/geniuskudzai21" target="_blank"
-                        class="flex items-center space-x-2 text-ai-cyan hover:translate-x-2 transition-transform font-bold">
-                        <span>View All Repositories</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </a>
+                    <div class="flex items-center gap-4">
+                        <span
+                            class="hidden sm:inline-flex px-3 py-1.5 rounded-full border border-white/10 bg-slate-950/70 text-[10px] font-bold uppercase tracking-widest text-slate-400">06
+                            projects</span>
+                        <a href="https://github.com/geniuskudzai21" target="_blank"
+                            class="group flex items-center gap-2 px-4 py-2 rounded-full border border-ai-cyan/25 bg-ai-cyan/5 text-ai-cyan text-xs font-bold hover:bg-ai-cyan/15 transition-all">
+                            <span>All repositories</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 fluid-grid"></div>
+                <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 fluid-grid"></div>
             </div>
         </section>
 

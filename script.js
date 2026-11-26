@@ -43,46 +43,51 @@ contactForm.addEventListener('submit', async function(e) {
 });
 
 // Navbar Scroll Effect
-const navbar = document.getElementById('navbar');
+const navShell = document.getElementById('nav-shell');
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
-        navbar.classList.add('px-8', 'pt-2');
-        const navContent = navbar.querySelector('div');
-        navContent.classList.remove('mt-4', 'mx-4');
-        navContent.classList.add('rounded-none', 'border-none', 'bg-dark-bg/80');
-    } else {
-        navbar.classList.remove('px-8', 'pt-2');
-        const navContent = navbar.querySelector('div');
-        navContent.classList.add('mt-4', 'mx-4');
-        navContent.classList.remove('rounded-none', 'border-none', 'bg-dark-bg/80');
-    }
+    if (navShell) navShell.classList.toggle('scrolled', window.scrollY > 100);
 });
 
 // Mobile Menu Toggle
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-const navLinksContainer = navbar.querySelector('.hidden.md\\:flex');
+const mobileMenu = document.getElementById('mobile-menu');
 
-mobileMenuBtn.addEventListener('click', () => {
-    const isExpanded = navLinksContainer.classList.contains('flex');
+function closeMobileMenu() {
+    if (!mobileMenu || !mobileMenuBtn) return;
+    mobileMenu.classList.add('hidden');
+    mobileMenuBtn.classList.remove('is-open');
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+}
 
-    if (isExpanded) {
-        navLinksContainer.classList.replace('flex', 'hidden');
-        navLinksContainer.classList.remove('flex-col', 'absolute', 'top-full', 'left-0', 'w-full', 'p-6', 'glassmorphism', 'mt-2', 'space-y-4', 'space-x-0');
-    } else {
-        navLinksContainer.classList.replace('hidden', 'flex');
-        navLinksContainer.classList.add('flex-col', 'absolute', 'top-full', 'left-0', 'w-full', 'p-6', 'glassmorphism', 'mt-2', 'space-y-4', 'space-x-0');
-    }
-});
+function openMobileMenu() {
+    if (!mobileMenu || !mobileMenuBtn) return;
+    mobileMenu.classList.remove('hidden');
+    mobileMenuBtn.classList.add('is-open');
+    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+}
 
-// Close mobile menu on link click
-navLinksContainer.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        if (window.innerWidth < 768) {
-            navLinksContainer.classList.replace('flex', 'hidden');
-            navLinksContainer.classList.remove('flex-col', 'absolute', 'top-full', 'left-0', 'w-full', 'p-6', 'glassmorphism', 'mt-2', 'space-y-4', 'space-x-0');
-        }
+if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', () => {
+        if (mobileMenu.classList.contains('hidden')) openMobileMenu();
+        else closeMobileMenu();
     });
-});
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) closeMobileMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) closeMobileMenu();
+    });
+}
 
 // Neural Network Background Points
 const container = document.getElementById('neural-container');
@@ -139,7 +144,8 @@ document.querySelectorAll('section, .group').forEach(el => {
 // Section Navigation Active State
 const sectionNavButtons = document.querySelectorAll('.section-nav-btn');
 const mobileNavButtons = document.querySelectorAll('.mobile-nav-btn');
-const allNavButtons = [...sectionNavButtons, ...mobileNavButtons];
+const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+const allNavButtons = [...sectionNavButtons, ...mobileNavButtons, ...mobileMenuLinks];
 const sections = ['hero', 'about', 'skills', 'experience', 'projects', 'certificates', 'contact'];
 
 function updateActiveSection() {
@@ -236,6 +242,7 @@ function closeCertModal() {
 const projectData = {
     gradelytics: {
         title: 'Gradelytics',
+        category: 'AI / Analytics',
         image: 'assets/gradelytics.JPG',
         accent: 'ai-cyan',
         tech: ['HTML', 'CSS', 'JavaScript', 'Chart.js', 'Supabase', 'Google Gemini', 'NVIDIA API', 'Vercel Serverless Functions'],
@@ -248,6 +255,7 @@ Tech stack — HTML, CSS, JavaScript, Chart.js, Supabase (PostgreSQL and Auth), 
     },
     fulcrum: {
         title: 'Fulcrum Safety Wear',
+        category: 'E-commerce',
         image: 'assets/fulcrum.JPG',
         accent: 'ai-violet',
         tech: ['Next.js', 'Supabase', 'Paynow'],
@@ -260,6 +268,7 @@ Tech stack — Next.js, Supabase, and Paynow. The store is live at fulcrumindust
     },
     city: {
         title: 'City of Mutare Digital ID',
+        category: 'Access Control',
         image: 'assets/city.png',
         accent: 'ai-indigo',
         tech: ['Python', 'Flask', 'SQLite', 'JavaScript', 'Jinja2', 'Bootstrap', 'Chart.js', 'face_recognition (dlib)', 'Llama 3.3 70B via Groq with OpenRouter fallback'],
@@ -270,6 +279,7 @@ Tech stack — Python, Flask, SQLite, JavaScript, Jinja2, Bootstrap, Chart.js, f
     },
     urban: {
         title: 'Urban Wheels',
+        category: 'Marketplace',
         image: 'assets/urban.JPG',
         accent: 'ai-cyan',
         tech: ['HTML', 'CSS', 'JavaScript', 'Supabase'],
@@ -282,6 +292,7 @@ Tech stack — HTML, CSS, JavaScript, and Supabase (database and image storage).
     },
     clearoptics: {
         title: 'Clearoptics',
+        category: 'Healthcare',
         image: 'assets/clearoptics.JPG',
         accent: 'ai-violet',
         tech: ['HTML', 'Tailwind CSS', 'JavaScript'],
@@ -294,6 +305,7 @@ Tech stack — HTML, Tailwind CSS, and JavaScript. The site is live at clearopti
     },
     analyzer: {
         title: 'Intelligent Chat Analyzer',
+        category: 'AI Tooling',
         image: 'assets/analyzer.JPG',
         accent: 'ai-indigo',
         tech: ['HTML', 'Tailwind CSS', 'JavaScript', 'Express', 'MongoDB', 'Vercel', 'Render'],
@@ -313,46 +325,68 @@ function renderProjects() {
     if (!grid) return;
 
     grid.innerHTML = Object.entries(projectData).map(([key, project], index) => {
-        const badgeClass = 'px-1.5 py-0.5 glassmorphism rounded text-[8px] font-bold uppercase tracking-tight text-slate-400';
+        const number = String(index + 1).padStart(2, '0');
+        const badgeClass = 'px-1.5 py-0.5 rounded-md border border-white/5 bg-slate-950/70 text-[8px] font-bold uppercase tracking-tight text-slate-400';
         const badges = project.tech.map(t => `<span class="${badgeClass}">${t}</span>`).join('');
         const paragraphs = project.description.split('\n\n').map(p =>
             `<p class="text-[11px] leading-snug text-slate-300">${p.trim()}</p>`
         ).join('');
+        const status = project.links.length
+            ? `<span class="flex items-center gap-1 text-[8px] font-bold uppercase tracking-widest text-ai-cyan">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee]"></span>
+                    Live
+               </span>`
+            : `<span class="flex items-center gap-1 text-[8px] font-bold uppercase tracking-widest text-slate-500">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+                    Local
+               </span>`;
         const footerLink = project.links.length
-            ? `<a href="${project.links[0].url}" target="_blank" class="ml-auto flex items-center space-x-1 text-[10px] font-bold text-slate-300 hover:text-${project.accent} transition-colors">
+            ? `<a href="${project.links[0].url}" target="_blank" class="ml-auto inline-flex items-center gap-1.5 rounded-full border border-${project.accent}/30 bg-${project.accent}/10 px-3 py-1.5 text-[10px] font-bold text-white hover:bg-${project.accent}/20 transition-all">
                     <span>${project.links[0].label}</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                </a>`
-            : `<span class="ml-auto flex items-center space-x-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            : `<span class="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
                     <span>Runs locally</span>
                </span>`;
 
         return `
-            <div class="project-flip h-80" data-project="${key}">
+            <div class="project-flip h-[23rem] sm:h-80" data-project="${key}">
                 <div class="project-flip-inner">
-                    <div class="project-face glassmorphism border-white/5">
-                        <div class="aspect-[2.5/1] bg-slate-950/40 overflow-hidden relative">
+                    <div class="project-face">
+                        <div class="project-shine"></div>
+                        <div class="h-8 px-3 flex items-center justify-between gap-2 border-b border-white/5 bg-slate-950/75">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+                            </div>
+                            <span class="truncate text-[8px] font-bold uppercase tracking-[0.18em] text-slate-500">${project.category}</span>
+                            ${status}
+                        </div>
+                        <div class="aspect-[2.6/1] relative bg-slate-950/60 overflow-hidden">
                             <img src="${project.image}" alt="${project.title}" class="w-full h-full object-contain p-2">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                            <span class="absolute left-3 bottom-2 text-[9px] font-bold tracking-widest text-slate-500">${number} / 06</span>
                         </div>
                         <div class="p-4 pb-14 space-y-2">
-                            <div class="flex items-start justify-between gap-2">
-                                <h4 class="text-base font-bold text-white leading-tight">${project.title}</h4>
-                                <span class="text-[9px] font-bold uppercase tracking-widest text-slate-500">${String(index + 1).padStart(2, '0')}</span>
-                            </div>
+                            <h4 class="text-base font-bold text-white leading-tight">${project.title}</h4>
                             <div class="flex flex-wrap gap-1">${badges}</div>
                         </div>
                     </div>
-                    <div class="project-face project-back glassmorphism border-${project.accent}/30 p-4 pb-14 space-y-2 overflow-y-auto">
-                        <div class="flex items-center justify-between gap-2">
-                            <h4 class="text-sm font-bold text-white leading-tight">${project.title}</h4>
-                            <span class="h-1.5 w-1.5 rounded-full bg-${project.accent} shadow-[0_0_10px_#74ee22] flex-shrink-0"></span>
+                    <div class="project-face project-back border-${project.accent}/30 p-4 pb-14 space-y-3 overflow-y-auto">
+                        <div class="relative flex items-start justify-between gap-2">
+                            <div>
+                                <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-${project.accent} mb-1">Project brief</p>
+                                <h4 class="text-sm font-bold text-white leading-tight">${project.title}</h4>
+                            </div>
+                            <span class="text-3xl font-black text-white/5 leading-none">${number}</span>
                         </div>
+                        <div class="h-px bg-gradient-to-r from-${project.accent}/60 to-transparent"></div>
                         <div class="space-y-2">${paragraphs}</div>
                     </div>
                 </div>
-                <div class="absolute inset-x-0 bottom-0 z-20 flex items-center px-4 py-2.5 border-t border-white/10 bg-slate-950/70 backdrop-blur-xl rounded-b-3xl">
+                <div class="absolute inset-x-0 bottom-0 z-20 flex items-center px-4 py-2.5 border-t border-white/10 bg-slate-950/90 backdrop-blur-xl rounded-b-[1.4rem]">
                     ${footerLink}
                 </div>
             </div>
