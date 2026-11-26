@@ -210,6 +210,23 @@
             overflow-wrap: anywhere;
         }
 
+        .skill-chip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.65rem 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 0.85rem;
+            background: rgba(2, 6, 23, 0.45);
+            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .skill-chip:hover {
+            transform: translateX(3px);
+            background: rgba(15, 23, 42, 0.75);
+        }
+
         .project-flip {
             perspective: 1200px;
             cursor: pointer;
@@ -438,112 +455,108 @@
                     <h3 class="text-3xl md:text-5xl font-heading pb-8 font-bold text-white">Tech Stack</h3>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 fluid-grid">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 fluid-grid">
                     <!-- Programming -->
                     <div
-                        class="glassmorphism p-8 rounded-3xl border-white/5 space-y-6 group hover:border-ai-cyan/30 transition-all">
-                        <div class="flex items-center space-x-4">
+                        class="glassmorphism p-6 rounded-3xl border-white/5 space-y-5 group hover:border-ai-cyan/30 transition-all">
+                        <div class="flex items-center space-x-3">
                             <i data-lucide="code-2" class="text-ai-cyan"></i>
                             <h4 class="text-xl font-bold text-white">Full-Stack Core</h4>
                         </div>
-                        <ul class="space-y-4">
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">HTML5 /
-                                    Modern CSS</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee]"></span>
+                        <ul class="space-y-2.5">
+                            <li class="skill-chip group/item hover:border-ai-cyan/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">HTML5 / Modern CSS</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">JavaScript /
-                                    TypeScript</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee]"></span>
+                            <li class="skill-chip group/item hover:border-ai-cyan/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">JavaScript / TypeScript</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">React.js /
-                                    Shadcn ui</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee]"></span>
+                            <li class="skill-chip group/item hover:border-ai-cyan/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">React.js / Next.js</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Node.js /
-                                    Express</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee]"></span>
+                            <li class="skill-chip group/item hover:border-ai-cyan/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Node.js / Express</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">PostegreSQL /
-                                    MongoDB</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee]"></span>
+                            <li class="skill-chip group/item hover:border-ai-cyan/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">PostgreSQL / MongoDB</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee] flex-shrink-0"></span>
+                            </li>
+                            <li class="skill-chip group/item hover:border-ai-cyan/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Supabase</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-cyan shadow-[0_0_8px_#22d3ee] flex-shrink-0"></span>
                             </li>
                         </ul>
                     </div>
 
                     <!-- Specialized -->
                     <div
-                        class="glassmorphism p-8 rounded-3xl border-white/5 space-y-6 group hover:border-ai-violet/30 transition-all">
-                        <div class="flex items-center space-x-4">
+                        class="glassmorphism p-6 rounded-3xl border-white/5 space-y-5 group hover:border-ai-violet/30 transition-all">
+                        <div class="flex items-center space-x-3">
                             <i data-lucide="cpu" class="text-ai-violet"></i>
-                            <h4 class="text-xl font-bold text-white">AI & Systems</h4>
+                            <h4 class="text-xl font-bold text-white">APIs & Intelligence</h4>
                         </div>
-                        <ul class="space-y-4">
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Python (AI/ML
-                                    Models)</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-violet shadow-[0_0_8px_#8b5cf6]"></span>
+                        <ul class="space-y-2.5">
+                            <li class="skill-chip group/item hover:border-ai-violet/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Python (AI/ML Models)</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-violet shadow-[0_0_8px_#8b5cf6] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Version
-                                    Control</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5]"></span>
+                            <li class="skill-chip group/item hover:border-ai-violet/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">FastAPI</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-violet shadow-[0_0_8px_#8b5cf6] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">C# / .NET
-                                    Architecture</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-violet shadow-[0_0_8px_#8b5cf6]"></span>
+                            <li class="skill-chip group/item hover:border-ai-violet/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">REST APIs</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-violet shadow-[0_0_8px_#8b5cf6] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Database
-                                    Engineering</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-violet shadow-[0_0_8px_#8b5cf6]"></span>
+                            <li class="skill-chip group/item hover:border-ai-violet/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">System Design</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-violet shadow-[0_0_8px_#8b5cf6] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">System
-                                    Design</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-violet shadow-[0_0_8px_#8b5cf6]"></span>
+                            <li class="skill-chip group/item hover:border-ai-violet/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Version Control (Git)</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5] flex-shrink-0"></span>
+                            </li>
+                            <li class="skill-chip group/item hover:border-ai-violet/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Progressive Web Apps</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-violet shadow-[0_0_8px_#8b5cf6] flex-shrink-0"></span>
                             </li>
                         </ul>
                     </div>
 
                     <!-- Infrastructure -->
                     <div
-                        class="glassmorphism p-8 rounded-3xl border-white/5 space-y-6 group hover:border-ai-indigo/30 transition-all">
-                        <div class="flex items-center space-x-4">
+                        class="glassmorphism p-6 rounded-3xl border-white/5 space-y-5 group hover:border-ai-indigo/30 transition-all">
+                        <div class="flex items-center space-x-3">
                             <i data-lucide="network" class="text-ai-indigo"></i>
-                            <h4 class="text-sm font-bold text-white">Infrastructure</h4>
+                            <h4 class="text-base font-bold text-white">Deployment & Infrastructure</h4>
                         </div>
-                        <ul class="space-y-4">
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Networking
-                                    Protocols</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5]"></span>
+                        <ul class="space-y-2.5">
+                            <li class="skill-chip group/item hover:border-ai-indigo/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Vercel & Render Deployment</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">System
-                                    Troubleshooting</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5]"></span>
+                            <li class="skill-chip group/item hover:border-ai-indigo/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Business Email Configuration</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Basic
-                                    Hardware diagnostics
-                                </span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5]"></span>
+                            <li class="skill-chip group/item hover:border-ai-indigo/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Networking Protocols</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">DB startup &
-                                    monitoring</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5]"></span>
+                            <li class="skill-chip group/item hover:border-ai-indigo/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">System Troubleshooting</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5] flex-shrink-0"></span>
                             </li>
-                            <li class="flex justify-between items-center group/item">
-                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Basic
-                                    Router/Switch configs</span>
-                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5]"></span>
+                            <li class="skill-chip group/item hover:border-ai-indigo/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Basic Hardware Diagnostics</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5] flex-shrink-0"></span>
+                            </li>
+                            <li class="skill-chip group/item hover:border-ai-indigo/30">
+                                <span class="text-slate-400 group-hover/item:text-white transition-colors">Router / Switch Configuration</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-ai-indigo shadow-[0_0_8px_#4f46e5] flex-shrink-0"></span>
                             </li>
                         </ul>
                     </div>
