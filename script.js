@@ -264,6 +264,44 @@ Tech stack — Next.js, Supabase, and Paynow. The store is live at fulcrumindust
         description: `City of Mutare Digital ID is a facial recognition access control and visitor management system I built for the City of Mutare Municipal Council. Staff can verify employee identities in real time, log visits, and track devices across seven municipal centres. An AI assistant lets authorised staff query attendance and visit records in plain language.
 
 Tech stack — Python, Flask, SQLite, JavaScript, Jinja2, Bootstrap, Chart.js, face_recognition (dlib), and Llama 3.3 70B via Groq with OpenRouter fallback. This system runs locally.`
+    },
+    urban: {
+        title: 'Urban Wheels',
+        image: 'assets/urban.JPG',
+        accent: 'ai-cyan',
+        tech: ['HTML', 'CSS', 'JavaScript', 'Supabase'],
+        links: [
+            { label: 'Live Site', url: 'https://urbanwheels.co.zw', icon: 'external-link' }
+        ],
+        description: `Urban Wheels is a car sales website I built to help buyers browse and search available vehicles. The site includes an admin dashboard where staff can upload vehicle photos and add, edit, or remove listings.
+
+Tech stack — HTML, CSS, JavaScript, and Supabase (database and image storage). The site is live at urbanwheels.co.zw.`
+    },
+    clearoptics: {
+        title: 'Clearoptics',
+        image: 'assets/clearoptics.JPG',
+        accent: 'ai-violet',
+        tech: ['HTML', 'Tailwind CSS', 'JavaScript'],
+        links: [
+            { label: 'Live Site', url: 'https://clearoptics.co.zw', icon: 'external-link' }
+        ],
+        description: `Clearoptics is a website I built for an optometry clinic in Masvingo, Zimbabwe. It helps patients explore eye care services and prescription eyewear, check accepted medical aid providers, and contact the clinic to book an appointment.
+
+Tech stack — HTML, Tailwind CSS, and JavaScript. The site is live at clearoptics.co.zw.`
+    },
+    analyzer: {
+        title: 'Intelligent Chat Analyzer',
+        image: 'assets/analyzer.JPG',
+        accent: 'ai-indigo',
+        tech: ['HTML', 'Tailwind CSS', 'JavaScript', 'Express', 'MongoDB'],
+        links: [
+            { label: 'Live App', url: 'https://chatanalysis-zzdj.onrender.com', icon: 'external-link' }
+        ],
+        description: `Intelligent Chat Analyzer turns WhatsApp, Telegram, and Facebook chat exports into clear, actionable insights. Upload a .txt export of up to 10MB, choose an analysis period, and the app reveals who is most active, who sends the most messages, and who comes across as the most caring and positive in the conversation.
+
+Beyond raw message counts, it surfaces participation patterns, sentiment, and standout contributors, giving a richer picture of group dynamics and communication habits.
+
+Tech stack — HTML, Tailwind CSS, JavaScript, Express, and MongoDB. Built in 2025 and deployed at chatanalysis-zzdj.onrender.com.`
     }
 };
 

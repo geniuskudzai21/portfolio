@@ -63,7 +63,6 @@
             }
             section {
                 scroll-margin-top: 100px;
-                padding-left: 20px;
             }
         }
         @layer utilities {
@@ -178,7 +177,38 @@
                 margin-bottom: 80px;
             }
         }
-       
+
+        html {
+            font-size: 16px;
+        }
+
+        @media (min-width: 1600px) {
+            html {
+                font-size: clamp(16px, 0.55vw + 7px, 18px);
+            }
+
+            body .max-w-7xl {
+                max-width: min(92vw, 96rem);
+            }
+
+            body .max-w-4xl {
+                max-width: min(80vw, 60rem);
+            }
+
+            body section[id] .fluid-grid {
+                gap: clamp(2rem, 2vw, 2.5rem);
+            }
+        }
+
+        .fluid-grid > * {
+            min-width: 0;
+        }
+
+        .fluid-grid h4,
+        .fluid-grid p,
+        .fluid-grid span {
+            overflow-wrap: anywhere;
+        }
     </style>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -366,7 +396,7 @@
                     <h3 class="text-3xl md:text-5xl font-heading pb-8 font-bold text-white">Tech Stack</h3>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 fluid-grid">
                     <!-- Programming -->
                     <div
                         class="glassmorphism p-8 rounded-3xl border-white/5 space-y-6 group hover:border-ai-cyan/30 transition-all">
@@ -564,7 +594,7 @@
                     </a>
                 </div>
 
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 fluid-grid">
                     <!-- Project 1 -->
                     <div
                         class="group relative glassmorphism rounded-3xl overflow-hidden border-white/5 hover:border-ai-cyan/30 transition-all duration-500 hover:-translate-y-2">
@@ -673,6 +703,108 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Project 4 -->
+                    <div
+                        class="group relative glassmorphism rounded-3xl overflow-hidden border-white/5 hover:border-ai-cyan/30 transition-all duration-500 hover:-translate-y-2">
+                        <div class="aspect-video relative overflow-hidden bg-slate-950/40">
+                            <img src="assets/urban.JPG" alt="Urban Wheels" class="w-full h-full object-contain p-3">
+                        </div>
+                        <div class="p-8 space-y-6">
+                            <div class="space-y-2">
+                                <h4 class="text-xl font-bold text-white group-hover:text-ai-cyan transition-colors">
+                                    Urban Wheels</h4>
+                                <p class="text-slate-400 text-sm line-clamp-2">A car sales website that helps buyers browse and search available vehicles, with an admin dashboard for uploading photos and adding, editing, or removing listings.</p>
+                            </div>
+                            <button data-project="urban"
+                                class="project-detail-btn flex items-center space-x-1 text-xs font-bold text-ai-cyan hover:text-white transition-colors">
+                                <i data-lucide="expand" class="w-4 h-4"></i>
+                                <span>View Details</span>
+                            </button>
+                            <div
+                                class="flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-tight text-slate-500">
+                                <span class="px-2 py-1 glassmorphism rounded">HTML</span>
+                                <span class="px-2 py-1 glassmorphism rounded">CSS</span>
+                                <span class="px-2 py-1 glassmorphism rounded">JavaScript</span>
+                                <span class="px-2 py-1 glassmorphism rounded">Supabase</span>
+                            </div>
+                            <div class="flex space-x-4 pt-4 border-t border-white/5">
+                                <a href="https://urbanwheels.co.zw" target="_blank"
+                                    class="flex items-center space-x-1 text-xs font-bold text-slate-300 hover:text-ai-cyan transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    <span>urbanwheels.co.zw</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div
+                        class="group relative glassmorphism rounded-3xl overflow-hidden border-white/5 hover:border-ai-violet/30 transition-all duration-500 hover:-translate-y-2">
+                        <div class="aspect-video relative overflow-hidden bg-slate-950/40">
+                            <img src="assets/clearoptics.JPG" alt="Clearoptics" class="w-full h-full object-contain p-3">
+                        </div>
+                        <div class="p-8 space-y-6">
+                            <div class="space-y-2">
+                                <h4 class="text-xl font-bold text-white group-hover:text-ai-violet transition-colors">
+                                    Clearoptics</h4>
+                                <p class="text-slate-400 text-sm line-clamp-2">A website for an optometry clinic in Masvingo, Zimbabwe, helping patients explore eye care services and prescription eyewear, check accepted medical aid providers, and book an appointment.</p>
+                            </div>
+                            <button data-project="clearoptics"
+                                class="project-detail-btn flex items-center space-x-1 text-xs font-bold text-ai-violet hover:text-white transition-colors">
+                                <i data-lucide="expand" class="w-4 h-4"></i>
+                                <span>View Details</span>
+                            </button>
+                            <div
+                                class="flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-tight text-slate-500">
+                                <span class="px-2 py-1 glassmorphism rounded">HTML</span>
+                                <span class="px-2 py-1 glassmorphism rounded">Tailwind CSS</span>
+                                <span class="px-2 py-1 glassmorphism rounded">JavaScript</span>
+                            </div>
+                            <div class="flex space-x-4 pt-4 border-t border-white/5">
+                                <a href="https://clearoptics.co.zw" target="_blank"
+                                    class="flex items-center space-x-1 text-xs font-bold text-slate-300 hover:text-ai-violet transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    <span>clearoptics.co.zw</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div
+                        class="group relative glassmorphism rounded-3xl overflow-hidden border-white/5 hover:border-ai-indigo/30 transition-all duration-500 hover:-translate-y-2">
+                        <div class="aspect-video relative overflow-hidden bg-slate-950/40">
+                            <img src="assets/analyzer.JPG" alt="Intelligent Chat Analyzer" class="w-full h-full object-contain p-3">
+                        </div>
+                        <div class="p-8 space-y-6">
+                            <div class="space-y-2">
+                                <h4 class="text-xl font-bold text-white group-hover:text-ai-indigo transition-colors">
+                                    Intelligent Chat Analyzer</h4>
+                                <p class="text-slate-400 text-sm line-clamp-2">Upload a WhatsApp, Telegram, or Facebook chat export to discover who is most active, caring, and positive, along with message volumes and group engagement patterns.</p>
+                            </div>
+                            <button data-project="analyzer"
+                                class="project-detail-btn flex items-center space-x-1 text-xs font-bold text-ai-indigo hover:text-white transition-colors">
+                                <i data-lucide="expand" class="w-4 h-4"></i>
+                                <span>View Details</span>
+                            </button>
+                            <div
+                                class="flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-tight text-slate-500">
+                                <span class="px-2 py-1 glassmorphism rounded">HTML</span>
+                                <span class="px-2 py-1 glassmorphism rounded">Tailwind CSS</span>
+                                <span class="px-2 py-1 glassmorphism rounded">JavaScript</span>
+                                <span class="px-2 py-1 glassmorphism rounded">Express</span>
+                                <span class="px-2 py-1 glassmorphism rounded">MongoDB</span>
+                            </div>
+                            <div class="flex space-x-4 pt-4 border-t border-white/5">
+                                <a href="https://chatanalysis-zzdj.onrender.com" target="_blank"
+                                    class="flex items-center space-x-1 text-xs font-bold text-slate-300 hover:text-ai-indigo transition-colors">
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    <span>Live App</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -713,7 +845,7 @@
                     <h2 class="text-sm font-bold tracking-[0.3em] text-ai-cyan uppercase">Verified Expertise</h2>
                     <h3 class="text-3xl md:text-5xl font-heading font-bold text-white">Certificates</h3>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 fluid-grid">
                     <!-- Cert 1 -->
                     <div onclick="openCertModal('assets/machine learning.png')"
                         class="cursor-pointer glassmorphism p-8 rounded-3xl border-white/5 hover:border-ai-cyan/40 transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(34,211,238,0.2)]">
@@ -813,7 +945,7 @@
                                     Subroutine: Initiate Talk</h2>
                                 <h3
                                     class="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-heading font-bold text-white leading-tight">
-                                    Ready for a <span class="neon-text-cyan whitespace-nowrap">Digital Leap?</span>
+                                    Ready for a <span class="neon-text-cyan">Digital Leap?</span>
                                 </h3>
                             </div>
 
