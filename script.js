@@ -314,9 +314,7 @@ Tech stack — HTML, Tailwind CSS, and JavaScript. The site is live at clearopti
         ],
         description: `Intelligent Chat Analyzer turns WhatsApp, Telegram, and Facebook chat exports into clear, actionable insights. Upload a .txt export of up to 10MB, choose an analysis period, and the app reveals who is most active, who sends the most messages, and who comes across as the most caring and positive in the conversation.
 
-Beyond raw message counts, it surfaces participation patterns, sentiment, and standout contributors, giving a richer picture of group dynamics and communication habits.
-
-Tech stack — HTML, Tailwind CSS, JavaScript, Express, and MongoDB. Built in 2025, hosted on Vercel & Render, and live at chatanalysis-zzdj.onrender.com.`
+Beyond raw message counts, it surfaces participation patterns, sentiment, and standout contributors, giving a richer picture of group dynamics and communication habits.`
     }
 };
 
